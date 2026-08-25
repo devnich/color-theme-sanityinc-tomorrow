@@ -378,7 +378,7 @@ names to which it refers are bound."
       (ert-test-result-expected (:inherit success))
 
       ;; eshell (built-in)
-      (eshell-prompt (:foreground ,yellow :weight bold))
+      ;; (eshell-prompt (:foreground ,yellow :weight bold))
       (eshell-ls-archive (:foreground ,blue))
       (eshell-ls-backup (:foreground ,comment))
       (eshell-ls-clutter (:foreground ,orange :weight bold))
