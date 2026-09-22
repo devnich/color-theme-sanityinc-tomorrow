@@ -1,4 +1,4 @@
-;;; color-theme-sanityinc-tomorrow.el --- A version of Chris Kempson's "tomorrow" themes
+;;; color-theme-sanityinc-tomorrow.el --- A version of Chris Kempson's "tomorrow" themes  -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2012-2017 Steve Purcell
 
@@ -51,7 +51,7 @@
 (require 'color)
 
 (eval-when-compile (require 'ansi-color))
-(declare-function color-theme-install "color-theme")
+;; (declare-function color-theme-install "color-theme")
 
 (defun sanityinc-tomorrow--interpolate (hex1 hex2 gradations which)
   (let ((c1 (color-name-to-rgb hex1))
@@ -228,12 +228,15 @@ names to which it refers are bound."
       ;; Emacs interface
       (cursor (:background ,red))
       (fringe (:background ,low-contrast-bg :foreground ,comment))
+      (margin (:background ,low-contrast-bg :foreground ,comment))
+      (special-glyphs (:foreground ,comment))
       (linum (:background ,low-contrast-bg :foreground ,comment :italic nil :underline nil))
       (line-number (:background ,low-contrast-bg :foreground ,comment))
       (line-number-current-line (:inherit line-number :foreground ,foreground :weight bold))
       (fill-column-indicator (:foreground ,contrast-bg :weight normal :slant normal
                                           :underline nil :overline nil :strike-through nil
                                           :box nil :inverse-video nil :stipple nil))
+      (display-fill-column-indicator-warning-face (:inherit fill-column-indicator :foreground ,red))
       (vertical-border (:foreground ,contrast-bg))
       (border (:background ,contrast-bg :foreground ,highlight))
       (highlight (:inverse-video nil :background ,highlight))
@@ -247,8 +250,10 @@ names to which it refers are bound."
       (mode-line-emphasis (:foreground ,foreground :slant italic))
       (mode-line-highlight (:foreground ,purple :box nil :weight bold))
       (minibuffer-prompt (:foreground ,blue))
+      (minibuffer-nonselected (:inherit minibuffer-prompt :foreground ,comment))
       (region (:background ,contrast-bg :inverse-video nil :extend t))
       (secondary-selection (:background ,highlight :extend t))
+      (delete-selection-replacement (:foreground ,foreground :background ,contrast-bg))
 
       (header-line (:inherit mode-line-inactive :foreground ,aqua :background unspecified))
 
@@ -259,6 +264,7 @@ names to which it refers are bound."
       (isearch-fail (:background ,background :inherit font-lock-warning-face :inverse-video t))
 
       (link (:foreground unspecified :underline t))
+      (button (:underline t :foreground ,aqua))
       (widget-button (:underline t))
       (widget-field (:background ,contrast-bg :box (:line-width 1 :color ,foreground)))
 
@@ -354,8 +360,23 @@ names to which it refers are bound."
       (ediff-odd-diff-B (:foreground ,orange :background ,contrast-bg :extend t))
       (ediff-odd-diff-C (:foreground ,orange :background ,contrast-bg :extend t))
 
+      ;; Eglot
+      (eglot-inlay-hint-face (:height 0.8 :inherit shadow :slant italic))
+
       ;; ElDoc (built-in)
       (eldoc-highlight-function-argument (:foreground ,green :weight bold))
+
+      ;; Elisp semantic faces
+      (elisp-symbol-at-mouse)
+      (elisp-condition (:foreground ,red))
+      (elisp-free-variable (:underline (:color ,comment)))
+      (elisp-major-mode-name (:inherit font-lock-constant-face))
+      (elisp-symbol-role)
+      (elisp-symbol-role-definition)
+      (elisp-unknown-call (:strike-through t))
+      (elisp-rx (:foreground ,yellow))
+      (elisp-non-local-exit (:inherit elisp-function :underline (:color ,green)))
+      (elisp-shorthand-font-lock-face (:foreground ,aqua))
 
       ;; ERC (built-in)
       (erc-direct-msg-face (:foreground ,orange))
@@ -509,8 +530,36 @@ names to which it refers are bound."
       (hi-red-b (:foreground ,red :weight bold))
       (hi-yellow (:foreground ,background :background ,yellow))
 
+      ;; howm
+      (howm-menu-key-face (:foreground ,orange))
+      (howm-mode-keyword-face (:foreground ,blue :inverse-video t))
+      (howm-mode-ref-face (:inherit link))
+      (howm-mode-title-face (:inherit default :weight bold))
+      (howm-mode-wiki-face (:inherit link))
+      (howm-reminder-deadline-face (:foreground ,red))
+      (howm-reminder-defer-face (:foreground ,purple))
+      (howm-reminder-done-face (:foreground ,comment))
+      (howm-reminder-late-deadline-face (:inherit howm-reminder-deadline-face :inverse-video t))
+      (howm-reminder-normal-face (:foreground ,blue))
+      (howm-reminder-schedule-face (:foreground ,green))
+      (howm-reminder-today-face (:foreground ,orange :inverse-video t))
+      (howm-reminder-todo-face (:foreground ,yellow))
+      (howm-reminder-tomorrow-face (:foreground ,yellow :inverse-video t))
+      (howm-simulate-todo-mode-line-face (:foreground ,red :inverse-video t))
+      (howm-view-empty-face (:foreground ,comment))
+      (howm-view-hilit-face (:inherit match))
+      (howm-view-name-face (:foreground ,aqua))
+
+      ;; ibuffer (built-in)
+      (ibuffer-marked (:foreground ,green :weight bold))
+      (ibuffer-deletion (:foreground ,red :weight bold))
+      (ibuffer-title (:foreground ,foreground :weight bold))
+      (ibuffer-filter-group-name (:foreground ,blue :weight bold))
+
       ;; icomplete (built-in)
       (icomplete-first-match (:foreground ,green :weight bold))
+      (icomplete-vertical-selected-prefix-indicator-face (:foreground ,blue :weight bold))
+      (icomplete-vertical-unselected-prefix-indicator-face (:foreground ,comment))
 
       ;; IDO (built-in)
       (ido-subdir (:foreground ,purple))
@@ -699,6 +748,7 @@ names to which it refers are bound."
                                       :background ,comment
                                       :foreground ,highlight
                                       :inverse-video t))
+      (tab-bar-tab-highlight (:inherit tab-bar-tab :background ,contrast-bg))
 
       ;; tab-line (built-in)
       (tab-line (:foreground ,comment :background ,highlight))
@@ -711,6 +761,8 @@ names to which it refers are bound."
                                        :background ,comment
                                        :foreground ,highlight
                                        :inverse-video t))
+      (tab-line-active (:inherit tab-line-tab))
+      (tab-line-inactive (:inherit tab-line-tab-inactive))
 
       ;; which-function (built-in)
       (which-func (:foreground ,blue :background unspecified :weight bold))
@@ -733,6 +785,20 @@ names to which it refers are bound."
       (window-divider (:foreground ,comment))
       (window-divider-first-pixel (:foreground ,contrast-bg))
       (window-divider-last-pixel (:foreground ,contrast-bg))
+
+      ;; window-tool-bar (built-in)
+      (window-tool-bar-button (:background ,contrast-bg
+                                           :foreground ,purple
+                                           :inverse-video nil
+                                           :box (:line-width 1 :style released-button)))
+      (window-tool-bar-button-disabled (:inherit tab-line
+                                                 :foreground ,comment
+                                                 :inverse-video nil
+                                                 :box (:line-width 1 :style released-button)))
+      (window-tool-bar-button-hover (:background ,low-contrast-bg
+                                                 :foreground ,blue
+                                                 :inverse-video nil
+                                                 :box (:line-width 1 :style released-button)))
 
       ;; ace-window
       (aw-background-face (:foreground ,contrast-bg))
@@ -919,6 +985,10 @@ names to which it refers are bound."
       (diff-hl-change (:foreground ,background :background ,blue))
       (diff-hl-delete (:foreground ,background :background ,red))
 
+      ;; dired
+      (dired-marked (:foreground ,green))
+      (dired-mark (:foreground ,green :inverse-video t))
+
       ;; dired-async
       (dired-async-failures (:inherit error))
       (dired-async-message (:inherit success))
@@ -1023,6 +1093,11 @@ names to which it refers are bound."
 
       ;; fold-this
       (fold-this-overlay (:foreground ,green))
+
+      ;; forge
+      (forge-pullreq-open (:foreground ,aqua))
+      (forge-pullreq-merged (:foreground ,green :strike-through t))
+      (forge-pullreq-rejected (:foreground ,red :strike-through t))
 
       ;; git-gutter (git-gutter-fringe inherits from git-gutter)
       (git-gutter:separator (:foreground ,aqua :weight bold))
@@ -1407,6 +1482,11 @@ names to which it refers are bound."
       (nswbuff-separator-face (:foreground ,comment))
       (nswbuff-special-buffers-face (:foreground ,purple :bold nil :underline nil))
 
+      (package-name (:foreground ,foreground))
+      (package-status-available (:foreground ,blue))
+      (package-status-installed (:foreground ,green))
+      (package-status-dependency (:foreground ,aqua))
+
       ;; Parenthesis matching (mic-paren)
       (paren-face-match (:foreground unspecified :background unspecified :inherit show-paren-match))
       (paren-face-mismatch (:foreground unspecified :background unspecified :inherit show-paren-mismatch))
@@ -1432,7 +1512,15 @@ names to which it refers are bound."
       (powerline-evil-replace-face (:inherit powerline-evil-base-face :background ,red))
       (powerline-evil-visual-face (:inherit powerline-evil-base-face :background ,yellow))
 
-      (pulse-highlight-start-face (:background ,red))
+      ;; (pulse-highlight-start-face (:background ,red))
+      ;; Pulse and Pulsar
+      (pulse-highlight-start-face (:background ,foreground))
+      (pulsar-red (:background ,red))
+      (pulsar-green (:background ,green))
+      (pulsar-yellow (:background ,yellow))
+      (pulsar-blue (:background ,blue))
+      (pulsar-magenta (:background ,purple))
+      (pulsar-cyan (:background ,aqua))
 
       ;; Python-specific overrides
       (py-builtins-face (:foreground ,orange :weight normal))
@@ -1615,23 +1703,27 @@ names to which it refers are bound."
       (ztreep-node-face (:foreground ,foreground))
       ))))
 
-(defmacro color-theme-sanityinc-tomorrow--frame-parameter-specs ()
-  "Return a backquote which defines a list of frame parameter specs.
+;; (defmacro color-theme-sanityinc-tomorrow--frame-parameter-specs ()
+;;   "Return a backquote which defines a list of frame parameter specs.
 
-These are required by color-theme's `color-theme-install', but
-not by the new `deftheme' mechanism. It expects to be evaluated
-in a scope in which the various color names to which it refers
-are bound."
-  (quote
-   `(((background-color . ,background)
-      (background-mode . light)
-      (border-color . ,foreground)
-      (cursor-color . ,red)
-      (foreground-color . ,foreground)
-      (mouse-color . ,aqua)))))
+;; These are required by color-theme's `color-theme-install', but
+;; not by the new `deftheme' mechanism. It expects to be evaluated
+;; in a scope in which the various color names to which it refers
+;; are bound."
+;;   (quote
+;;    `(((background-color . ,background)
+;;       (background-mode . light)
+;;       (border-color . ,foreground)
+;;       (cursor-color . ,red)
+;;       (foreground-color . ,foreground)
+;;       (mouse-color . ,aqua)))))
 
-(defun color-theme-sanityinc-tomorrow--theme-name (mode)
-  (intern (format "sanityinc-tomorrow-%s" (symbol-name mode))))
+;; (defun color-theme-sanityinc-tomorrow--theme-name (mode)
+;;   (intern (format "sanityinc-tomorrow-%s" (symbol-name mode))))
+
+(eval-and-compile
+  (defun color-theme-sanityinc-tomorrow--theme-name (mode)
+    (intern (format "sanityinc-tomorrow-%s" (symbol-name mode)))))
 
 (defmacro color-theme-sanityinc-tomorrow--define-theme (mode)
   "Define a theme for the tomorrow variant `MODE'."
@@ -1676,25 +1768,30 @@ are bound."
          ))
        (provide-theme ',name))))
 
-(defun color-theme-sanityinc-tomorrow (mode)
-  "Apply the tomorrow variant theme."
-  (if (fboundp 'load-theme)
-      (let ((name (color-theme-sanityinc-tomorrow--theme-name mode)))
-        (if (boundp 'custom-enabled-themes)
-            (custom-set-variables `(custom-enabled-themes '(,name)))
-          (if (> emacs-major-version 23)
-              (load-theme name t)
-            (load-theme name))))
-    (progn
-      (require 'color-theme)
-      (color-theme-sanityinc-tomorrow--with-colors
-       mode
-       (color-theme-install
-        `(,(intern (concat "color-theme-sanityinc-tomorrow-" (symbol-name mode)))
-          ,@(color-theme-sanityinc-tomorrow--frame-parameter-specs)
-          ,@(color-theme-sanityinc-tomorrow--face-specs)))
-       ;; ansi-color - comint and other modes that handle terminal color escape sequences
-       (setq ansi-color-names-vector (vector background red green yellow blue purple aqua foreground))))))
+;; (defun color-theme-sanityinc-tomorrow (mode)
+;;   "Apply the tomorrow variant theme."
+;;   (if (fboundp 'load-theme)
+;;       (let ((name (color-theme-sanityinc-tomorrow--theme-name mode)))
+;;         (if (boundp 'custom-enabled-themes)
+;;             (custom-set-variables `(custom-enabled-themes '(,name)))
+;;           (if (> emacs-major-version 23)
+;;               (load-theme name t)
+;;             (load-theme name))))
+;;     (progn
+;;       (require 'color-theme)
+;;       (color-theme-sanityinc-tomorrow--with-colors
+;;        mode
+;;        (color-theme-install
+;;         `(,(intern (concat "color-theme-sanityinc-tomorrow-" (symbol-name mode)))
+;;           ,@(color-theme-sanityinc-tomorrow--frame-parameter-specs)
+;;           ,@(color-theme-sanityinc-tomorrow--face-specs)))
+;;        ;; ansi-color - comint and other modes that handle terminal color escape sequences
+;;        (setq ansi-color-names-vector (vector background red green yellow blue purple aqua foreground))))))
+
+(defun color-theme-sanityinc-tomorrow (variant)
+  "Apply the given tomorrow theme VARIANT, e.g. `night'."
+  (let ((name (color-theme-sanityinc-tomorrow--theme-name variant)))
+    (custom-set-variables `(custom-enabled-themes '(,name)))))
 
 ;;;###autoload
 (when (boundp 'custom-theme-load-path)
@@ -1742,6 +1839,7 @@ are bound."
 
 ;; Local Variables:
 ;; byte-compile-warnings: (not cl-functions)
+;; indent-tabs-mode: nil
 ;; End:
 
 ;;; color-theme-sanityinc-tomorrow.el ends here
